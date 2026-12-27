@@ -470,10 +470,9 @@ Recruiting people with trips already booked is the likeliest delay.
 
 6. 15 to 20 testers who will be in France
 
-**Open questions for the public repo**
+**Open question for the public repo**
 
-7. A licence choice. Until then, all rights are reserved.
-8. A check of Apple's map terms before publishing `tools/scene-test/data/`. It is excluded from git until then.
+7. A check of Apple's map terms before publishing `tools/scene-test/data/`. It is excluded from git until then.
 
 ## 14. After the MVP
 

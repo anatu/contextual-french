@@ -96,4 +96,4 @@ It is made entirely from code. A Swift program draws every frame, types on scree
 
 ## Licence
 
-No licence has been chosen yet, so all rights are reserved for now.
+[MIT](LICENSE)
