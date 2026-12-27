@@ -1,0 +1,4 @@
+BUNDLE_PREFIX = org.contextualfrench
+CODE_SIGN_STYLE = Automatic
+// Put your own DEVELOPMENT_TEAM (and BUNDLE_PREFIX, if this one is taken) in Local.xcconfig. It is not in git.
+#include? "Local.xcconfig"

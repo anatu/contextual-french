@@ -1,0 +1,74 @@
+name: ContextualFrench
+options:
+  deploymentTarget: { iOS: "18.0" }
+configFiles:
+  Debug: Config/App.xcconfig
+  Release: Config/App.xcconfig
+settings:
+  SWIFT_VERSION: "6.0"
+  TARGETED_DEVICE_FAMILY: "1"
+packages:
+  Core: { path: Core }
+targets:
+  App:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - App
+      - { path: Content, type: folder }
+    dependencies: [{ package: Core }]
+    settings:
+      PRODUCT_NAME: ContextualFrench
+      PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).app
+      GENERATE_INFOPLIST_FILE: true
+      MARKETING_VERSION: "0.1"
+      CURRENT_PROJECT_VERSION: "1"
+      INFOPLIST_KEY_CFBundleDisplayName: French
+      INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Your location is used to pick French that fits where you are. It stays on this phone, apart from the Apple Maps search for places nearby.
+      INFOPLIST_KEY_UILaunchScreen_Generation: true
+      INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+      # The app is iPhone only. This line only silences a build warning.
+      INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+  AppUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources: [AppUITests]
+    dependencies: [{ target: App }]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).app.uitests
+      GENERATE_INFOPLIST_FILE: true
+  # Phase 0 only: tests scene detection in the real world. It shares the app's map lookup, so it tests the same code.
+  FieldTest:
+    type: application
+    platform: iOS
+    sources: [FieldTest, App/Sensing/NearbyPlaces.swift]
+    dependencies: [{ package: Core }]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).fieldtest
+      GENERATE_INFOPLIST_FILE: true
+      MARKETING_VERSION: "0.1"
+      CURRENT_PROJECT_VERSION: "1"
+      INFOPLIST_KEY_CFBundleDisplayName: Field Test
+      INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Your location is used to guess what kind of place you are in.
+      INFOPLIST_KEY_UILaunchScreen_Generation: true
+      INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+      INFOPLIST_KEY_UIRequiresFullScreen: true
+      INFOPLIST_KEY_UIFileSharingEnabled: true
+      INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: true
+  FieldTestUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [FieldTestUITests]
+    dependencies: [{ target: FieldTest }]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).fieldtest.uitests
+      GENERATE_INFOPLIST_FILE: true
+schemes:
+  App:
+    build: { targets: { App: all, AppUITests: [test] } }
+    test: { targets: [AppUITests] }
+  FieldTest:
+    build: { targets: { FieldTest: all, FieldTestUITests: [test] } }
+    test: { targets: [FieldTestUITests] }
