@@ -1,0 +1,15 @@
+# Apple Maps lookup results: check Apple's terms before publishing
+tools/scene-test/data/
+# Personal signing and beta server settings
+Config/Local.xcconfig
+Config/Secrets.xcconfig
+# Exports from the field test contain real positions
+field-test*.json
+# Build output
+*.xcodeproj
+DerivedData/
+.build/
+.DS_Store
+__pycache__/
+# Rendered video parts
+video/build/
