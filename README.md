@@ -2,9 +2,9 @@
 
 **An iPhone app that teaches the French you need where you are standing.**
 
-[![Preview of the pitch video: a cancelled train on a departure board, then the app teaching a phrase at a train station and at a café](docs/preview.gif)](docs/pitch.mp4)
+[![Preview of the pitch video: a cancelled train on a departure board, then the app teaching a phrase at a train station and at a café](docs/preview.gif)](https://github.com/anatu/contextual-french/raw/main/docs/pitch.mp4)
 
-[Watch the pitch, one minute with sound](docs/pitch.mp4)
+[Download the pitch video](https://github.com/anatu/contextual-french/raw/main/docs/pitch.mp4) (one minute, with sound, 8 MB)
 
 Open the app at a train station and it teaches tickets, platforms and cancelled trains. Open it in a café and it teaches ordering and paying. There is nothing to set up.
 
@@ -30,11 +30,9 @@ No AI model runs in the app. The phrases and accepted answers are written in adv
 
 This is a prototype. It runs in the iPhone simulator and builds for iPhone, but it has not been tested on a real phone or in France yet.
 
-| | |
-|---|---|
-| **Works now** | Scene detection, all five levels, marking, saved answers. Phrases for train station, café and *Anywhere*: 60 phrases and 9 conversations. |
-| **Next** | Levels that rise and fall by themselves (today you pick the level in a menu), a progress screen, phrases for the other 10 kinds of place |
-| **Not checked yet** | The French. It is an AI-written draft that no native speaker has reviewed. |
+- **Works now:** scene detection, all five levels, marking and saved answers. There are 60 phrases and 9 conversations, covering train station, café and *Anywhere*.
+- **Next:** levels that rise and fall by themselves (today you pick the level in a menu), a progress screen, and phrases for the other 10 kinds of place.
+- **Not checked yet:** the French. It is an AI-written draft that no native speaker has reviewed.
 
 In a simulated test at 77 places in seven French cities, the right scene came first 58% of the time and in the top three 91% of the time. Real streets may differ. The field test app in this repo is there to find out.
 
