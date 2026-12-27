@@ -1,0 +1,353 @@
+{
+  "set": "anywhere",
+  "phrases": [
+    {
+      "id": "anywhere.greet.01", "skill": "greet",
+      "fr": "Bonjour, {title}.",
+      "en": "Hello (to {title}).",
+      "slots": { "title": [{ "fr": "madame", "en": "a woman" }, { "fr": "monsieur", "en": "a man" }] },
+      "accepted": ["Bonjour"],
+      "wrong_meanings": ["Goodbye (to {title}).", "Thank you (to {title})."]
+    },
+    {
+      "id": "anywhere.fix.01", "skill": "fix",
+      "fr": "Désolé, je ne comprends pas.",
+      "en": "Sorry, I don't understand.",
+      "accepted": ["[Désolé|Désolée|Je suis désolé|Je suis désolée|] [mais|] [je ne comprends pas|je comprends pas|je n'ai pas compris|j'ai pas compris]"],
+      "wrong_meanings": ["Sorry, I don't have any.", "Sorry, I'm not from here."],
+      "mistakes": [{ "match": "je ne sais pas", "note": "That means I don't know. For I don't understand, say je ne comprends pas." }]
+    },
+    {
+      "id": "anywhere.ask_for.01", "skill": "ask_for",
+      "fr": "Vous pouvez {action}, s'il vous plaît ?",
+      "en": "Can you {action}, please?",
+      "slots": {
+        "action": [
+          { "fr": "répéter", "en": "repeat that", "also": ["répéter ça", "répéter cela"] },
+          { "fr": "parler plus lentement", "en": "speak more slowly", "also": ["parler lentement", "parler moins vite"] },
+          { "fr": "l'écrire", "en": "write it down", "also": ["écrire ça", "me l'écrire"] }
+        ]
+      },
+      "accepted": ["<can_you> {action}"],
+      "wrong_meanings": ["Can you wait, please?", "Can you come with me, please?"],
+      "mistakes": [{ "match": "plus lent", "note": "Lent describes a thing. For how someone speaks, say lentement." }]
+    },
+    {
+      "id": "anywhere.pay.01", "skill": "pay",
+      "fr": "Vous prenez {method} ?",
+      "en": "Do you take {method}?",
+      "slots": {
+        "method": [
+          { "fr": "la carte", "en": "cards", "also": ["les cartes", "la carte bancaire", "la carte bleue", "les cartes bancaires"] },
+          { "fr": "les espèces", "en": "cash", "also": ["le liquide", "le cash", "l'argent liquide"] }
+        ]
+      },
+      "accepted": ["[Vous prenez|Prenez-vous|Est-ce que vous prenez|Vous acceptez|Acceptez-vous|Est-ce que vous acceptez] {method}"],
+      "wrong_meanings": ["Do you have change?", "Did I already pay?"],
+      "mistakes": [{ "match": "vous prendre", "note": "With vous, the verb is prenez: vous prenez la carte ?" }]
+    },
+    {
+      "id": "anywhere.ask_where.01", "skill": "ask_where",
+      "fr": "Où sont {things}, s'il vous plaît ?",
+      "en": "Where are {things}, please?",
+      "slots": {
+        "things": [
+          { "fr": "les toilettes", "en": "the toilets", "also": ["les WC"] },
+          { "fr": "les taxis", "en": "the taxis" }
+        ]
+      },
+      "accepted": ["<where_are> {things}", "{things}, c'est où"],
+      "wrong_meanings": ["Are {things} far, please?", "How much are {things}, please?"],
+      "mistakes": [{ "match": "la toilette", "note": "In France it is always plural: les toilettes." }]
+    },
+    {
+      "id": "anywhere.replies.01", "skill": "replies",
+      "fr": "C'est {direction}, à cinq minutes à pied.",
+      "en": "It's {direction}, five minutes on foot.",
+      "slots": { "direction": [{ "fr": "tout droit", "en": "straight ahead" }, { "fr": "à droite", "en": "on the right" }, { "fr": "à gauche", "en": "on the left" }] },
+      "wrong_meanings": ["It's closed. It opens in five minutes.", "It's too far. Take the bus."],
+      "ask": { "en": "Which way do you go?", "slot": "direction" }
+    },
+    {
+      "id": "anywhere.ask_when.01", "skill": "ask_when",
+      "fr": "C'est combien pour {who} ?",
+      "en": "How much is it for {who}?",
+      "slots": {
+        "who": [
+          { "fr": "deux personnes", "en": "two people", "also": ["deux"] },
+          { "fr": "un enfant", "en": "a child", "also": ["les enfants"] },
+          { "fr": "une heure", "en": "one hour" }
+        ]
+      },
+      "accepted": ["[C'est combien|Ça coûte combien|Combien ça coûte|Combien est-ce que ça coûte|Combien coûte|Combien est-ce|Quel est le prix] pour {who}", "Pour {who}, [c'est combien|ça coûte combien|combien ça coûte]"],
+      "wrong_meanings": ["Is there room for {who}?", "Is it open to {who}?"]
+    },
+    {
+      "id": "anywhere.greet.02", "skill": "greet",
+      "fr": "Merci, {wish}.",
+      "en": "Thank you, {wish}.",
+      "slots": {
+        "wish": [
+          { "fr": "bonne journée", "en": "have a good day", "also": ["passez une bonne journée"] },
+          { "fr": "bonne soirée", "en": "have a good evening", "also": ["passez une bonne soirée"] }
+        ]
+      },
+      "accepted": ["[Merci|Merci beaucoup|Merci bien|] [et|] {wish}", "[Merci|Merci beaucoup], {wish} à vous"],
+      "wrong_meanings": ["No thank you, that's all.", "Thank you, see you tomorrow."],
+      "mistakes": [
+        { "match": "bonne nuit", "note": "Bonne nuit is only for bedtime. When leaving, say bonne soirée." },
+        { "match": "bon jour", "whole": true, "note": "Bonjour is hello. To wish someone a good day, say bonne journée." }
+      ]
+    },
+    {
+      "id": "anywhere.fix.02", "skill": "fix",
+      "fr": "J'ai perdu {thing}.",
+      "en": "I've lost {thing}.",
+      "slots": {
+        "thing": [
+          { "fr": "mon téléphone", "en": "my phone", "also": ["mon portable"] },
+          { "fr": "mon passeport", "en": "my passport" },
+          { "fr": "ma carte bancaire", "en": "my bank card", "also": ["ma carte", "ma carte bleue"] }
+        ]
+      },
+      "accepted": ["<lost> {thing}"],
+      "wrong_meanings": ["I've broken {thing}.", "I've found {thing}."],
+      "mistakes": [
+        { "match": "je suis perdu", "note": "That means I am lost. For a thing, say j'ai perdu." },
+        { "match": "je perds", "note": "It has already happened: j'ai perdu." }
+      ]
+    },
+    {
+      "id": "anywhere.ask_for.02", "skill": "ask_for",
+      "fr": "Je voudrais {this}, s'il vous plaît.",
+      "en": "I'd like {this}, please.",
+      "slots": {
+        "this": [
+          { "fr": "ça", "en": "this", "also": ["ceci", "celui-ci", "celle-ci"] },
+          { "fr": "les deux", "en": "both" },
+          { "fr": "un autre", "en": "another one", "also": ["une autre", "encore un", "encore une"] }
+        ]
+      },
+      "accepted": ["<want> {this}"],
+      "wrong_meanings": ["I'd like some help, please.", "I'd like to return this, please."]
+    },
+    {
+      "id": "anywhere.pay.02", "skill": "pay",
+      "fr": "Je peux avoir {thing}, s'il vous plaît ?",
+      "en": "Can I have {thing}, please?",
+      "slots": {
+        "thing": [
+          { "fr": "un reçu", "en": "a receipt", "also": ["le reçu", "un ticket", "le ticket", "un ticket de caisse", "le ticket de caisse"] },
+          { "fr": "de la monnaie", "en": "some change", "also": ["la monnaie"] },
+          { "fr": "un sac", "en": "a bag" }
+        ]
+      },
+      "accepted": ["<want> {thing}", "<have_you> {thing}", "<can_you> me donner {thing}"],
+      "wrong_meanings": ["Can I pay later, please?", "Can I have a discount, please?"],
+      "mistakes": [
+        { "match": "une recette", "note": "Une recette is a recipe. A receipt is un reçu." },
+        { "match": "du change", "note": "Coins are de la monnaie." }
+      ]
+    },
+    {
+      "id": "anywhere.ask_where.02", "skill": "ask_where",
+      "fr": "Où est la {place} la plus proche ?",
+      "en": "Where is the nearest {place}?",
+      "slots": {
+        "place": [
+          { "fr": "pharmacie", "en": "pharmacy" },
+          { "fr": "boulangerie", "en": "bakery" },
+          { "fr": "station de métro", "en": "metro station" }
+        ]
+      },
+      "accepted": ["<where_is> [la|une] {place} la plus proche", "[Il y a|Est-ce qu'il y a|Y a-t-il] une {place} [près d'ici|par ici|dans le coin|à proximité]"],
+      "wrong_meanings": ["When does the {place} close?", "Is this {place} open?"],
+      "mistakes": [
+        { "match": "la plus près", "note": "After a noun, say la plus proche." },
+        { "match": "la prochaine {place}", "note": "Prochaine means next in line. For nearest, say la plus proche." }
+      ]
+    },
+    {
+      "id": "anywhere.replies.02", "skill": "replies",
+      "fr": "Ça fait {price}.",
+      "en": "That comes to {price}.",
+      "slots": { "price": [{ "fr": "12 €", "en": "€12" }, { "fr": "2 €", "en": "€2" }, { "fr": "10 €", "en": "€10" }, { "fr": "16 €", "en": "€16" }] },
+      "wrong_meanings": ["That's {price} each.", "That saves you {price}."],
+      "ask": { "en": "How much do you pay?", "slot": "price" }
+    },
+    {
+      "id": "anywhere.ask_when.02", "skill": "ask_when",
+      "fr": "Vous ouvrez à quelle heure {when} ?",
+      "en": "What time do you open {when}?",
+      "slots": {
+        "when": [
+          { "fr": "demain", "en": "tomorrow", "also": ["demain matin"] },
+          { "fr": "le dimanche", "en": "on Sundays", "also": ["dimanche"] },
+          { "fr": "cet après-midi", "en": "this afternoon", "also": ["l'après-midi"] }
+        ]
+      },
+      "accepted": ["Vous ouvrez [à quelle heure|quand] {when}", "<when> [ouvrez-vous|vous ouvrez|est-ce que vous ouvrez|ça ouvre|est-ce que ça ouvre] {when}", "{when}, vous ouvrez à quelle heure", "{when}, <when> [ouvrez-vous|vous ouvrez|est-ce que vous ouvrez]", "Ça ouvre à quelle heure {when}"],
+      "wrong_meanings": ["What time do you close {when}?", "How long is the wait {when}?"]
+    },
+    {
+      "id": "anywhere.greet.03", "skill": "greet",
+      "fr": "Excusez-moi, vous parlez {language} ?",
+      "en": "Excuse me, do you speak {language}?",
+      "slots": { "language": [{ "fr": "anglais", "en": "English" }, { "fr": "espagnol", "en": "Spanish" }, { "fr": "allemand", "en": "German" }] },
+      "accepted": ["[Vous parlez|Parlez-vous|Est-ce que vous parlez] [un peu|] {language}", "[Vous parlez|Parlez-vous|Est-ce que vous parlez] l'{language}"],
+      "wrong_meanings": ["Excuse me, are you {language}?", "Excuse me, is there a menu in {language}?"],
+      "mistakes": [
+        { "match": "tu parles", "note": "Use vous with people you don't know: vous parlez." },
+        { "match": "parles-tu", "note": "Use vous with people you don't know: parlez-vous." },
+        { "match": "vous êtes", "note": "That asks who they are. For speaking, say vous parlez." }
+      ]
+    },
+    {
+      "id": "anywhere.ask_where.03", "skill": "ask_where",
+      "fr": "C'est loin, {place} ?",
+      "en": "Is {place} far?",
+      "slots": {
+        "place": [
+          { "fr": "la gare", "en": "the train station" },
+          { "fr": "le centre-ville", "en": "the town centre", "also": ["le centre"] },
+          { "fr": "la plage", "en": "the beach" }
+        ]
+      },
+      "accepted": ["[C'est loin|Est-ce que c'est loin|Est-ce loin] [d'ici|] {place}", "{place}, c'est loin [d'ici|]", "[Est-ce que|] {place} est loin [d'ici|]", "{place} est-elle loin [d'ici|]"],
+      "wrong_meanings": ["Is {place} open?", "Is {place} worth seeing?"]
+    },
+    {
+      "id": "anywhere.replies.03", "skill": "replies",
+      "fr": "C'est fermé {when}.",
+      "en": "It's closed {when}.",
+      "slots": { "when": [{ "fr": "le lundi", "en": "on Mondays" }, { "fr": "le mardi", "en": "on Tuesdays" }, { "fr": "aujourd'hui", "en": "today" }, { "fr": "jusqu'à 14 h", "en": "until 14:00" }] },
+      "wrong_meanings": ["It's free {when}.", "It's busy {when}."],
+      "ask": { "en": "When is it closed?", "slot": "when" }
+    },
+    {
+      "id": "anywhere.ask_for.03", "skill": "ask_for",
+      "fr": "Vous avez {thing}, s'il vous plaît ?",
+      "en": "Do you have {thing}, please?",
+      "slots": {
+        "thing": [
+          { "fr": "un plan de la ville", "en": "a map of the town", "also": ["une carte de la ville", "un plan"] },
+          { "fr": "un menu en anglais", "en": "a menu in English", "also": ["une carte en anglais", "le menu en anglais", "la carte en anglais"] }
+        ]
+      },
+      "accepted": ["<have_you> {thing}", "<want> {thing}"],
+      "wrong_meanings": ["Do you have a table outside, please?", "Do you have anything cheaper, please?"]
+    },
+    {
+      "id": "anywhere.fix.03", "skill": "fix",
+      "fr": "J'ai besoin {of}.",
+      "en": "I need {of}.",
+      "slots": { "of": [{ "fr": "d'aide", "en": "help" }, { "fr": "d'un médecin", "en": "a doctor", "also": ["d'un docteur"] }, { "fr": "d'un taxi", "en": "a taxi" }] },
+      "wrong_meanings": ["I called {of}.", "I don't need {of}."],
+      "mistakes": [
+        { "match": "besoin de l'aide", "note": "No article here: j'ai besoin d'aide." },
+        { "match": "besoin un", "note": "Besoin is followed by de: j'ai besoin d'un." },
+        { "match": "je suis besoin", "note": "Use avoir, not être: j'ai besoin." }
+      ]
+    },
+    {
+      "id": "anywhere.greet.04", "skill": "greet",
+      "fr": "Au revoir, à {when} !",
+      "en": "Goodbye, see you {when}!",
+      "slots": { "when": [{ "fr": "bientôt", "en": "soon" }, { "fr": "demain", "en": "tomorrow" }, { "fr": "ce soir", "en": "this evening" }] },
+      "accepted": ["[Au revoir|] [et|] à {when}"],
+      "wrong_meanings": ["Sorry, not {when}!", "Hello, is it for {when}?"]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "anywhere.dialogue.01",
+      "turns": [
+        {
+          "they_say": "Bonjour, je peux vous aider ?",
+          "they_say_en": "Hello, can I help you?",
+          "you_should": "Say you're looking for the train station.",
+          "accepted": ["Je cherche la gare.", "[Oui|] [je cherche|on cherche|nous cherchons] la gare"],
+          "mistakes": [
+            { "match": "cherche pour", "note": "Chercher already means look for. Leave out pour." },
+            { "match": "la station de train", "note": "A train station is la gare." }
+          ]
+        },
+        {
+          "they_say": "C'est tout droit, puis à gauche.",
+          "they_say_en": "It's straight ahead, then left.",
+          "you_should": "Ask if it's far.",
+          "accepted": ["C'est loin ?", "[C'est loin|Est-ce que c'est loin|Est-ce loin|Elle est loin|Est-ce qu'elle est loin|Est-elle loin] [d'ici|à pied|]"]
+        },
+        {
+          "they_say": "Non, dix minutes à pied.",
+          "they_say_en": "No, ten minutes on foot.",
+          "you_should": "Say thank you, and wish them a good day.",
+          "accepted": ["Merci, bonne journée.", "[Merci|Merci beaucoup|Merci bien|D'accord merci] [et|] [bonne journée|passez une bonne journée]", "Merci, bonne journée à vous"],
+          "mistakes": [{ "match": "bon jour", "note": "Bonjour is hello. To wish someone a good day, say bonne journée." }]
+        }
+      ]
+    },
+    {
+      "id": "anywhere.dialogue.02",
+      "turns": [
+        {
+          "they_say": "Vous avez la carte de fidélité ?",
+          "they_say_en": "Do you have a loyalty card?",
+          "you_should": "Say sorry, you don't understand.",
+          "accepted": ["Désolé, je ne comprends pas.", "[Désolé|Désolée|Je suis désolé|Je suis désolée|] [mais|] [je ne comprends pas|je comprends pas|je n'ai pas compris|j'ai pas compris]"],
+          "mistakes": [{ "match": "je ne sais pas", "note": "That means I don't know. For I don't understand, say je ne comprends pas." }]
+        },
+        {
+          "they_say": "Ah, vous parlez français ?",
+          "they_say_en": "Ah, do you speak French?",
+          "you_should": "Say yes, a little.",
+          "accepted": ["Oui, un peu.", "[Oui|] [je parle|] [un peu|un petit peu] [français|de français|]", "[Oui|] je parle français un peu"],
+          "mistakes": [{ "match": "un petit", "whole": true, "note": "A little is un peu, or un petit peu." }]
+        },
+        {
+          "they_say": "La carte de fidélité, c'est pour les réductions.",
+          "they_say_en": "The loyalty card is for discounts.",
+          "you_should": "Say no, you don't have one.",
+          "accepted": ["Non, je n'en ai pas.", "[Non|] [je n'en ai pas|j'en ai pas|je n'ai pas de carte|j'ai pas de carte|je ne l'ai pas|je n'ai pas la carte|je n'ai pas de carte de fidélité]"],
+          "mistakes": [
+            { "match": "pas une carte", "note": "After pas, un and une become de: je n'ai pas de carte." },
+            { "match": "je n'ai pas un", "note": "Say je n'en ai pas. En stands for the card." },
+            { "match": "je n'ai pas une", "note": "Say je n'en ai pas. En stands for the card." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anywhere.dialogue.03",
+      "turns": [
+        {
+          "they_say": "Bonjour, qu'est-ce qui vous arrive ?",
+          "they_say_en": "Hello, what's happened?",
+          "you_should": "Say you've lost your phone.",
+          "accepted": ["J'ai perdu mon téléphone.", "<lost> mon [téléphone|portable|téléphone portable|mobile]"],
+          "mistakes": [
+            { "match": "je suis perdu", "note": "That means I am lost. For a thing, say j'ai perdu." },
+            { "match": "je perds", "note": "It has already happened: j'ai perdu." }
+          ]
+        },
+        {
+          "they_say": "Vous l'avez perdu où ?",
+          "they_say_en": "Where did you lose it?",
+          "you_should": "Say in the street.",
+          "accepted": ["Dans la rue.", "[Je l'ai perdu|C'était|Je pense|Je crois|] dans la rue"],
+          "mistakes": [
+            { "match": "sur la rue", "note": "Say dans la rue." },
+            { "match": "en la rue", "note": "Say dans la rue." }
+          ]
+        },
+        {
+          "they_say": "C'était quand ?",
+          "they_say_en": "When was that?",
+          "you_should": "Say this morning.",
+          "accepted": ["Ce matin.", "[C'était|Je l'ai perdu|] ce matin"],
+          "mistakes": [{ "match": "cette matinée", "note": "Say ce matin." }]
+        }
+      ]
+    }
+  ]
+}

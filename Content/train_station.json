@@ -1,0 +1,353 @@
+{
+  "set": "train_station",
+  "phrases": [
+    {
+      "id": "train_station.ask_for.01", "skill": "ask_for",
+      "fr": "Je voudrais {ticket} pour {city}, s'il vous plaît.",
+      "en": "I'd like {ticket} to {city}, please.",
+      "slots": {
+        "ticket": [
+          { "fr": "un aller simple", "en": "a one-way ticket", "also": ["un billet aller simple", "un billet simple"] },
+          { "fr": "un aller-retour", "en": "a return ticket", "also": ["un billet aller-retour", "un aller et retour"] },
+          { "fr": "deux allers simples", "en": "two one-way tickets", "also": ["deux billets aller simple"] }
+        ],
+        "city": [{ "fr": "Lyon", "en": "Lyon" }, { "fr": "Nice", "en": "Nice" }, { "fr": "Marseille", "en": "Marseille" }, { "fr": "Bordeaux", "en": "Bordeaux" }]
+      },
+      "accepted": ["<want> {ticket} pour {city}", "[Je voudrais|J'aimerais] acheter {ticket} pour {city}"],
+      "wrong_meanings": ["Where is the ticket office for {city}?", "What time does the {city} train leave?"],
+      "mistakes": [
+        { "match": "une aller", "note": "Aller is masculine: un aller simple, un aller-retour." },
+        { "match": "un ticket", "note": "For trains, say un billet. Un ticket is for the metro or a shop receipt." }
+      ]
+    },
+    {
+      "id": "train_station.ask_where.01", "skill": "ask_where",
+      "fr": "Où est le quai numéro {n} ?",
+      "en": "Where is platform {n}?",
+      "slots": { "n": [{ "fr": "trois", "en": "3" }, { "fr": "cinq", "en": "5" }, { "fr": "sept", "en": "7" }, { "fr": "douze", "en": "12" }] },
+      "accepted": ["<where_is> [le quai|la voie] [numéro|] {n}", "[Le quai|La voie] [numéro|] {n}, c'est où"],
+      "wrong_meanings": ["Does the train stop at platform {n}?", "When does platform {n} open?"],
+      "mistakes": [{ "match": "la plateforme", "note": "At a station, a platform is le quai, or la voie on signs." }]
+    },
+    {
+      "id": "train_station.ask_when.01", "skill": "ask_when",
+      "fr": "À quelle heure part le prochain train pour {city} ?",
+      "en": "What time does the next train to {city} leave?",
+      "slots": { "city": [{ "fr": "Lyon", "en": "Lyon" }, { "fr": "Nice", "en": "Nice" }, { "fr": "Marseille", "en": "Marseille" }, { "fr": "Bordeaux", "en": "Bordeaux" }] },
+      "accepted": [
+        "<when> [part|est] le prochain train pour {city}",
+        "<when> est-ce que le prochain train pour {city} part",
+        "<when> le prochain train pour {city} part-il",
+        "Le prochain train pour {city} [part|est|c'est] [à quelle heure|quand]"
+      ],
+      "wrong_meanings": ["How long does the train to {city} take?", "How much is the next train to {city}?"],
+      "mistakes": [
+        { "match": "quel temps", "note": "Temps is a length of time, or the weather. For clock time, say quelle heure." },
+        { "match": "train à {city}", "note": "For a destination, say le train pour {city}." }
+      ]
+    },
+    {
+      "id": "train_station.signs.01", "skill": "signs",
+      "fr": "Train pour {city} : voie {n}",
+      "en": "Train to {city}: platform {n}",
+      "slots": {
+        "city": [{ "fr": "Lyon", "en": "Lyon" }, { "fr": "Nice", "en": "Nice" }, { "fr": "Marseille", "en": "Marseille" }],
+        "n": [{ "fr": "3", "en": "3" }, { "fr": "6", "en": "6" }, { "fr": "13", "en": "13" }, { "fr": "16", "en": "16" }]
+      },
+      "wrong_meanings": ["Train from {city}: {n} minutes late", "Train to {city}: coach {n}"],
+      "ask": { "en": "Which platform do you need?", "slot": "n" }
+    },
+    {
+      "id": "train_station.replies.01", "skill": "replies",
+      "fr": "Votre train part à {time}, voie {n}.",
+      "en": "Your train leaves at {time} from platform {n}.",
+      "slots": { "n": [{ "fr": "2", "en": "2" }, { "fr": "8", "en": "8" }, { "fr": "11", "en": "11" }] },
+      "wrong_meanings": ["Your train arrives at {time} at platform {n}.", "Your train is late. Wait on platform {n}."],
+      "ask": { "en": "What time does your train leave?", "slot": "time" }
+    },
+    {
+      "id": "train_station.fix.01", "skill": "fix",
+      "fr": "J'ai raté {thing}.",
+      "en": "I missed {thing}.",
+      "slots": {
+        "thing": [
+          { "fr": "mon train", "en": "my train", "also": ["le train"] },
+          { "fr": "ma correspondance", "en": "my connection", "also": ["la correspondance"] }
+        ]
+      },
+      "accepted": ["[J'ai|On a] [raté|manqué|loupé] {thing}", "Je viens de [rater|manquer|louper] {thing}"],
+      "wrong_meanings": ["I'm waiting for {thing}.", "I booked {thing}."],
+      "mistakes": [{ "match": "j'ai perdu {thing}", "note": "Perdre is for losing things. For a missed train, say j'ai raté." }]
+    },
+    {
+      "id": "train_station.ask_for.02", "skill": "ask_for",
+      "fr": "Je voudrais un billet pour le train de {time}, s'il vous plaît.",
+      "en": "I'd like a ticket for the {time} train, please.",
+      "accepted": ["<want> [un billet|une place] [pour|dans] le train de {time}"],
+      "wrong_meanings": ["I'd like a seat near the door, please.", "I'd like to know when the train arrives, please."],
+      "mistakes": [
+        { "match": "un ticket", "note": "For trains, say un billet. Un ticket is for the metro or a shop receipt." },
+        { "match": "le {time} train", "note": "The time comes after: le train de {time}." }
+      ]
+    },
+    {
+      "id": "train_station.ask_where.02", "skill": "ask_where",
+      "fr": "Où sont {things} ?",
+      "en": "Where are {things}?",
+      "slots": {
+        "things": [
+          { "fr": "les guichets", "en": "the ticket counters" },
+          { "fr": "les toilettes", "en": "the toilets", "also": ["les WC"] },
+          { "fr": "les consignes", "en": "the luggage lockers", "also": ["les consignes à bagages", "les casiers"] }
+        ]
+      },
+      "accepted": ["<where_are> {things}", "{things}, c'est où"],
+      "wrong_meanings": ["Are {things} open?", "How much are {things}?"]
+    },
+    {
+      "id": "train_station.ask_when.02", "skill": "ask_when",
+      "fr": "À quelle heure arrive ce train à {city} ?",
+      "en": "What time does this train arrive in {city}?",
+      "slots": { "city": [{ "fr": "Lyon", "en": "Lyon" }, { "fr": "Nice", "en": "Nice" }, { "fr": "Marseille", "en": "Marseille" }] },
+      "accepted": [
+        "<when> [arrive ce train|ce train arrive|ce train arrive-t-il|est-ce que ce train arrive|arrive le train|le train arrive] à {city}",
+        "[Ce|Le] train arrive à {city} [à quelle heure|quand]",
+        "[Ce|Le] train arrive [à quelle heure|quand] à {city}"
+      ],
+      "wrong_meanings": ["What time does this train leave {city}?", "Does this train stop in {city}?"],
+      "mistakes": [{ "match": "en {city}", "note": "With cities, say à: à {city}." }]
+    },
+    {
+      "id": "train_station.signs.02", "skill": "signs",
+      "fr": "Retardé : {delay} environ",
+      "en": "Delayed: about {delay}",
+      "slots": { "delay": [{ "fr": "20 minutes", "en": "20 minutes" }, { "fr": "35 minutes", "en": "35 minutes" }, { "fr": "50 minutes", "en": "50 minutes" }, { "fr": "1 h 15", "en": "1 hour 15 minutes" }] },
+      "wrong_meanings": ["Boarding: closes in {delay}", "Journey time: about {delay}"],
+      "ask": { "en": "How late is the train?", "slot": "delay" }
+    },
+    {
+      "id": "train_station.replies.02", "skill": "replies",
+      "fr": "Vous devez changer à {city}.",
+      "en": "You have to change at {city}.",
+      "slots": { "city": [{ "fr": "Dijon", "en": "Dijon" }, { "fr": "Lyon", "en": "Lyon" }, { "fr": "Tours", "en": "Tours" }, { "fr": "Marseille", "en": "Marseille" }] },
+      "wrong_meanings": ["You can't change your ticket at {city}.", "You have to pay again at {city}."],
+      "ask": { "en": "Where do you change trains?", "slot": "city" }
+    },
+    {
+      "id": "train_station.fix.02", "skill": "fix",
+      "fr": "Je voudrais {action} mon billet, s'il vous plaît.",
+      "en": "I'd like to {action} my ticket, please.",
+      "slots": {
+        "action": [
+          { "fr": "échanger", "en": "change", "also": ["changer", "modifier"] },
+          { "fr": "annuler", "en": "cancel" }
+        ]
+      },
+      "accepted": ["<want_to> {action} [mon|le] billet"],
+      "wrong_meanings": ["I'd like to print my ticket, please.", "I'd like to pay for my ticket, please."]
+    },
+    {
+      "id": "train_station.ask_for.03", "skill": "ask_for",
+      "fr": "Je voudrais une place {where}, s'il vous plaît.",
+      "en": "I'd like {where}, please.",
+      "slots": {
+        "where": [
+          { "fr": "côté fenêtre", "en": "a window seat", "also": ["près de la fenêtre", "à côté de la fenêtre", "à la fenêtre"] },
+          { "fr": "côté couloir", "en": "an aisle seat", "also": ["près du couloir", "sur le couloir"] }
+        ]
+      },
+      "accepted": ["<want> [une place|une place assise|un siège] {where}"],
+      "wrong_meanings": ["I'd like to sit in first class, please.", "I'd like to open the window, please."]
+    },
+    {
+      "id": "train_station.ask_where.03", "skill": "ask_where",
+      "fr": "Est-ce que ce train va à {city} ?",
+      "en": "Does this train go to {city}?",
+      "slots": { "city": [{ "fr": "Lyon", "en": "Lyon" }, { "fr": "Nice", "en": "Nice" }, { "fr": "Marseille", "en": "Marseille" }] },
+      "accepted": [
+        "[Est-ce que ce train|Ce train|Est-ce que le train|Le train] va [bien|] à {city}",
+        "Ce train va-t-il à {city}",
+        "[C'est|C'est bien|Est-ce que c'est|Est-ce que c'est bien|Est-ce|Est-ce bien] le train pour {city}"
+      ],
+      "wrong_meanings": ["Is this train from {city}?", "Is there a later train to {city}?"],
+      "mistakes": [{ "match": "va pour {city}", "note": "After aller, say à: ce train va à {city}." }]
+    },
+    {
+      "id": "train_station.ask_when.03", "skill": "ask_when",
+      "fr": "Combien coûte {ticket} pour {city} ?",
+      "en": "How much is {ticket} to {city}?",
+      "slots": {
+        "ticket": [
+          { "fr": "un aller simple", "en": "a one-way ticket", "also": ["un billet aller simple", "un billet simple"] },
+          { "fr": "un aller-retour", "en": "a return ticket", "also": ["un billet aller-retour", "un aller et retour"] }
+        ],
+        "city": [{ "fr": "Marseille", "en": "Marseille" }, { "fr": "Lyon", "en": "Lyon" }, { "fr": "Nice", "en": "Nice" }]
+      },
+      "accepted": [
+        "[Combien coûte|C'est combien|Ça coûte combien|Combien ça coûte|Quel est le prix pour] {ticket} pour {city}",
+        "{ticket} pour {city}, [c'est combien|ça coûte combien|combien ça coûte]",
+        "{ticket} pour {city} coûte combien"
+      ],
+      "wrong_meanings": ["How long is {ticket} to {city} valid?", "Where can I buy {ticket} to {city}?"]
+    },
+    {
+      "id": "train_station.signs.03", "skill": "signs",
+      "fr": "Salle d'attente : niveau {n}",
+      "en": "Waiting room: level {n}",
+      "slots": { "n": [{ "fr": "1", "en": "1" }, { "fr": "2", "en": "2" }, { "fr": "3", "en": "3" }] },
+      "wrong_meanings": ["Dining car: coach {n}", "Lost property: counter {n}"],
+      "ask": { "en": "Which level has somewhere to wait?", "slot": "n" }
+    },
+    {
+      "id": "train_station.replies.03", "skill": "replies",
+      "fr": "Désolé, le train de {time} est {state}.",
+      "en": "Sorry, the {time} train is {state}.",
+      "slots": { "state": [{ "fr": "complet", "en": "full" }, { "fr": "annulé", "en": "cancelled" }, { "fr": "en retard", "en": "late" }, { "fr": "déjà parti", "en": "already gone" }] },
+      "wrong_meanings": ["Sorry, the {time} train has no first class.", "Sorry, the {time} train doesn't run on Sundays."],
+      "ask": { "en": "What's the problem with the train?", "slot": "state" }
+    },
+    {
+      "id": "train_station.ask_for.04", "skill": "ask_for",
+      "fr": "Vous pouvez m'aider avec {thing}, s'il vous plaît ?",
+      "en": "Can you help me with {thing}, please?",
+      "slots": {
+        "thing": [
+          { "fr": "la machine", "en": "the machine", "also": ["la borne", "cette machine"] },
+          { "fr": "mes bagages", "en": "my luggage", "also": ["mes valises", "ma valise"] }
+        ]
+      },
+      "accepted": ["<can_you> m'aider avec {thing}"],
+      "wrong_meanings": ["Can you look after {thing}, please?", "Can you tell me where {thing} is, please?"],
+      "mistakes": [{ "match": "aider moi", "note": "Moi becomes me and goes before the verb: m'aider." }]
+    },
+    {
+      "id": "train_station.ask_when.04", "skill": "ask_when",
+      "fr": "Combien de temps dure le trajet jusqu'à {city} ?",
+      "en": "How long is the journey to {city}?",
+      "slots": { "city": [{ "fr": "Bordeaux", "en": "Bordeaux" }, { "fr": "Lyon", "en": "Lyon" }, { "fr": "Nice", "en": "Nice" }] },
+      "accepted": [
+        "Combien de temps [dure|prend] le [trajet|voyage] [jusqu'à|pour|pour aller à|vers] {city}",
+        "Le [trajet|voyage] [jusqu'à|pour|pour aller à] {city} [dure|prend] combien de temps",
+        "[Il faut combien de temps|Combien de temps faut-il|Combien de temps il faut|Ça prend combien de temps] pour aller [à|jusqu'à] {city}"
+      ],
+      "wrong_meanings": ["How often do trains go to {city}?", "How far is the station in {city}?"],
+      "mistakes": [
+        { "match": "comment long", "note": "How long is combien de temps." },
+        { "match": "journée", "note": "Journée is a day. A journey is le trajet or le voyage." }
+      ]
+    },
+    {
+      "id": "train_station.signs.04", "skill": "signs",
+      "fr": "Accès aux quais : préparez votre billet",
+      "en": "To the platforms: have your ticket ready",
+      "wrong_meanings": ["Ticket machines: cards only", "Platform closed: ask for help"],
+      "ask": { "en": "What do you need to have ready?", "options": ["Your ticket", "Your passport", "Your luggage"] }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "train_station.dialogue.01",
+      "turns": [
+        {
+          "they_say": "Bonjour. Désolée, votre train est annulé.",
+          "they_say_en": "Hello. I'm sorry, your train is cancelled.",
+          "you_should": "Ask what time the next train is.",
+          "accepted": [
+            "À quelle heure est le prochain train ?",
+            "<when> [est|part] le prochain [train|]",
+            "<when> est-ce que le prochain train part",
+            "Le prochain train [est|part|c'est] [à quelle heure|quand]",
+            "[C'est quand|C'est à quelle heure] le prochain train",
+            "Quelle est l'heure du prochain train"
+          ]
+        },
+        {
+          "they_say": "Le prochain train part dans une heure.",
+          "they_say_en": "The next train leaves in an hour.",
+          "you_should": "Ask which platform it leaves from.",
+          "accepted": [
+            "De quel quai part-il ?",
+            "[De quel quai|De quelle voie|Sur quel quai|Sur quelle voie|À quel quai|À quelle voie] [part-il|il part|est-ce qu'il part|part le train|part le prochain train|]",
+            "Il part [de quel quai|de quelle voie|sur quel quai|sur quelle voie]",
+            "[C'est|] [quel quai|quelle voie]",
+            "C'est [à quel quai|sur quel quai|à quelle voie|sur quelle voie]",
+            "[Quel est le quai|Quelle est la voie]"
+          ]
+        },
+        {
+          "they_say": "Quai numéro quatre. Vous avez votre billet ?",
+          "they_say_en": "Platform four. Do you have your ticket?",
+          "you_should": "Say yes, here it is.",
+          "accepted": [
+            "Oui, le voilà.",
+            "[Oui|] [le voilà|le voici|voilà|voici|tenez]",
+            "[Oui|] [voilà|voici] mon billet",
+            "Oui, il est [là|ici]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "train_station.dialogue.02",
+      "turns": [
+        {
+          "they_say": "Bonjour, je vous écoute.",
+          "they_say_en": "Hello, how can I help?",
+          "you_should": "Ask for a return ticket to Nice.",
+          "accepted": [
+            "Je voudrais un aller-retour pour Nice, s'il vous plaît.",
+            "<want> [un aller-retour|un billet aller-retour|un aller et retour] pour Nice",
+            "[Je voudrais|J'aimerais] acheter [un aller-retour|un billet aller-retour] pour Nice"
+          ],
+          "mistakes": [{ "match": "une aller", "note": "Aller is masculine: un aller-retour." }]
+        },
+        {
+          "they_say": "Vous partez quand ?",
+          "they_say_en": "When are you leaving?",
+          "you_should": "Say tomorrow morning.",
+          "accepted": ["Demain matin.", "[Je pars|On part|Nous partons|Je voudrais partir|J'aimerais partir|C'est pour|Pour] demain matin"],
+          "mistakes": [{ "match": "demain le matin", "note": "Say demain matin, without le." }]
+        },
+        {
+          "they_say": "Ça fait 45 euros. Vous payez comment ?",
+          "they_say_en": "That's 45 euros. How are you paying?",
+          "you_should": "Say by card.",
+          "accepted": ["Par carte, s'il vous plaît.", "[Je paie|Je paye|Je vais payer|Je voudrais payer|Je règle|] [par carte|avec une carte|avec ma carte|en carte|par carte bancaire|par carte bleue]"],
+          "mistakes": [{ "match": "avec carte", "note": "Say par carte." }]
+        }
+      ]
+    },
+    {
+      "id": "train_station.dialogue.03",
+      "turns": [
+        {
+          "they_say": "Bonjour, je peux vous aider ?",
+          "they_say_en": "Hello, can I help you?",
+          "you_should": "Say you've lost your bag.",
+          "accepted": ["J'ai perdu mon sac.", "[Oui|] <lost> [mon sac|ma valise|mes bagages|mon bagage]"],
+          "mistakes": [
+            { "match": "j'ai raté", "note": "Rater is for trains. For things, use perdre: j'ai perdu mon sac." },
+            { "match": "je perds", "note": "It has already happened: j'ai perdu mon sac." }
+          ]
+        },
+        {
+          "they_say": "Il est comment, votre sac ?",
+          "they_say_en": "What does your bag look like?",
+          "you_should": "Say it's small and black.",
+          "accepted": ["Il est petit et noir.", "[Il est|C'est|Mon sac est|] [petit et noir|noir et petit]", "[C'est|J'ai|] un petit sac noir"],
+          "mistakes": [
+            { "match": "il est petite", "note": "Sac is masculine: petit, noir." },
+            { "match": "et noire", "note": "Sac is masculine: petit, noir." },
+            { "match": "noir sac", "note": "Colours come after the noun: un sac noir." }
+          ]
+        },
+        {
+          "they_say": "Allez au bureau des objets trouvés.",
+          "they_say_en": "Go to the lost property office.",
+          "you_should": "Ask where it is.",
+          "accepted": ["C'est où ?", "[Où est-ce|Où c'est|Où est-ce que c'est|Où est-il|Il est où|Où se trouve-t-il|Ça se trouve où]", "<where_is> le bureau [des objets trouvés|]", "[Le|Ce] bureau [des objets trouvés|], c'est où"]
+        }
+      ]
+    }
+  ]
+}

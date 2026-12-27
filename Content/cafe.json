@@ -1,0 +1,356 @@
+{
+  "set": "cafe",
+  "phrases": [
+    {
+      "id": "cafe.ask_for.01", "skill": "ask_for",
+      "fr": "Je voudrais {drink}, s'il vous plaît.",
+      "en": "I'd like {drink}, please.",
+      "slots": {
+        "drink": [
+          { "fr": "un café", "en": "a coffee", "also": ["un expresso"] },
+          { "fr": "un café crème", "en": "a coffee with milk", "also": ["un crème", "un café au lait", "un café avec du lait"] },
+          { "fr": "un thé", "en": "a tea" },
+          { "fr": "un chocolat chaud", "en": "a hot chocolate" }
+        ]
+      },
+      "accepted": ["<want> {drink}"],
+      "wrong_meanings": ["I ordered {drink} a while ago.", "I'd like to sit outside, please."]
+    },
+    {
+      "id": "cafe.pay.01", "skill": "pay",
+      "fr": "L'addition, s'il vous plaît.",
+      "en": "The bill, please.",
+      "accepted": ["<want> [l'addition|la note]", "<can_you> [m'apporter|nous apporter|apporter] [l'addition|la note]"],
+      "wrong_meanings": ["The menu, please.", "The change, please."],
+      "mistakes": [
+        { "match": "la facture", "note": "In a café, the bill is l'addition. Une facture is an invoice." },
+        { "match": "le chèque", "note": "Un chèque is a bank cheque. The bill is l'addition." }
+      ]
+    },
+    {
+      "id": "cafe.replies.01", "skill": "replies",
+      "fr": "Vous désirez autre chose ?",
+      "en": "Would you like anything else?",
+      "wrong_meanings": ["Would you like to change tables?", "Have you been here before?"],
+      "ask": { "en": "What are they asking?", "options": ["If you want anything more", "If everything was good", "If you have a booking"] }
+    },
+    {
+      "id": "cafe.ask_when.01", "skill": "ask_when",
+      "fr": "C'est combien, {drink} ?",
+      "en": "How much is {drink}?",
+      "slots": {
+        "drink": [
+          { "fr": "le café", "en": "the coffee", "also": ["un café"] },
+          { "fr": "le thé", "en": "the tea", "also": ["un thé"] },
+          { "fr": "le jus d'orange", "en": "the orange juice", "also": ["un jus d'orange"] }
+        ]
+      },
+      "accepted": ["[C'est combien|Ça coûte combien|Combien coûte|Combien ça coûte|Combien est-ce que ça coûte] {drink}", "{drink}, [c'est combien|ça coûte combien|combien ça coûte]", "{drink} coûte combien"],
+      "wrong_meanings": ["Is {drink} hot?", "Where is {drink}?"]
+    },
+    {
+      "id": "cafe.fix.01", "skill": "fix",
+      "fr": "Excusez-moi, j'ai commandé {drink}.",
+      "en": "Excuse me, I ordered {drink}.",
+      "slots": {
+        "drink": [
+          { "fr": "un thé", "en": "a tea" },
+          { "fr": "un café", "en": "a coffee" },
+          { "fr": "un jus d'orange", "en": "an orange juice" }
+        ]
+      },
+      "accepted": ["[Mais|] [j'ai commandé|j'avais commandé|j'ai demandé|j'avais demandé] {drink}"],
+      "wrong_meanings": ["Excuse me, I'd like {drink}.", "Excuse me, I spilled {drink}."],
+      "mistakes": [{ "match": "je commande", "note": "Je commande is happening now. For something already ordered, say j'ai commandé." }]
+    },
+    {
+      "id": "cafe.ask_for.02", "skill": "ask_for",
+      "fr": "Une table pour {n}, s'il vous plaît.",
+      "en": "A table for {n}, please.",
+      "slots": { "n": [{ "fr": "deux", "en": "two" }, { "fr": "trois", "en": "three" }, { "fr": "quatre", "en": "four" }] },
+      "accepted": ["<want> une table pour {n} [personnes|]", "<have_you> une table pour {n} [personnes|]"],
+      "wrong_meanings": ["The menu for {n}, please.", "We booked a table for {n}."]
+    },
+    {
+      "id": "cafe.pay.02", "skill": "pay",
+      "fr": "Je peux payer {how} ?",
+      "en": "Can I pay {how}?",
+      "slots": {
+        "how": [
+          { "fr": "par carte", "en": "by card", "also": ["avec une carte", "avec ma carte", "en carte", "par carte bancaire", "par carte bleue"] },
+          { "fr": "en espèces", "en": "in cash", "also": ["en liquide", "en cash"] },
+          { "fr": "sans contact", "en": "contactless" }
+        ]
+      },
+      "accepted": ["<can_i> [payer|régler] {how}"],
+      "wrong_meanings": ["Can I pay later?", "Can I get my money back?"],
+      "mistakes": [
+        { "match": "avec carte", "note": "Say par carte." },
+        { "match": "payer pour", "note": "Payer needs no pour." }
+      ]
+    },
+    {
+      "id": "cafe.replies.02", "skill": "replies",
+      "fr": "Ça fait {price}, s'il vous plaît.",
+      "en": "That's {price}, please.",
+      "slots": { "price": [{ "fr": "4,50 €", "en": "€4.50" }, { "fr": "14,50 €", "en": "€14.50" }, { "fr": "5,40 €", "en": "€5.40" }, { "fr": "4,15 €", "en": "€4.15" }] },
+      "wrong_meanings": ["That takes {price} off your bill.", "We only take payments over {price}."],
+      "ask": { "en": "How much do you pay?", "slot": "price" }
+    },
+    {
+      "id": "cafe.ask_when.02", "skill": "ask_when",
+      "fr": "Vous fermez à quelle heure {when} ?",
+      "en": "What time do you close {when}?",
+      "slots": {
+        "when": [
+          { "fr": "ce soir", "en": "tonight", "also": ["aujourd'hui"] },
+          { "fr": "le dimanche", "en": "on Sundays", "also": ["dimanche"] },
+          { "fr": "demain", "en": "tomorrow", "also": ["demain soir"] }
+        ]
+      },
+      "accepted": ["Vous fermez [à quelle heure|quand] {when}", "<when> [fermez-vous|vous fermez|est-ce que vous fermez|ça ferme|est-ce que ça ferme] {when}", "{when}, vous fermez à quelle heure", "{when}, <when> [fermez-vous|vous fermez|est-ce que vous fermez]", "Ça ferme à quelle heure {when}"],
+      "wrong_meanings": ["What time do you open {when}?", "How busy are you {when}?"]
+    },
+    {
+      "id": "cafe.fix.02", "skill": "fix",
+      "fr": "Je suis allergique {to}.",
+      "en": "I'm allergic to {to}.",
+      "slots": {
+        "to": [
+          { "fr": "aux arachides", "en": "peanuts", "also": ["aux cacahuètes"] },
+          { "fr": "aux fruits à coque", "en": "tree nuts" },
+          { "fr": "au lait", "en": "milk", "also": ["aux produits laitiers"] }
+        ]
+      },
+      "accepted": ["J'ai une allergie {to}"],
+      "wrong_meanings": ["I really like {to}.", "I'd like more {to}."],
+      "mistakes": [
+        { "match": "aux noix", "note": "Noix can mean walnuts only. Say arachides for peanuts and fruits à coque for tree nuts." },
+        { "match": "allergique à le", "note": "À + le becomes au: au lait." },
+        { "match": "allergique à les", "note": "À + les becomes aux: aux arachides." }
+      ]
+    },
+    {
+      "id": "cafe.ask_for.03", "skill": "ask_for",
+      "fr": "On peut avoir {water}, s'il vous plaît ?",
+      "en": "Can we have {water}, please?",
+      "slots": {
+        "water": [
+          { "fr": "une carafe d'eau", "en": "a jug of tap water", "also": ["une carafe d'eau du robinet"] },
+          { "fr": "un verre d'eau", "en": "a glass of water" },
+          { "fr": "deux verres d'eau", "en": "two glasses of water" }
+        ]
+      },
+      "accepted": ["<want> {water}", "<can_you> [nous apporter|m'apporter|apporter] {water}"],
+      "wrong_meanings": ["Is {water} free?", "Did we order {water}?"]
+    },
+    {
+      "id": "cafe.pay.03", "skill": "pay",
+      "fr": "On voudrait payer {how}.",
+      "en": "We'd like to pay {how}.",
+      "slots": {
+        "how": [
+          { "fr": "séparément", "en": "separately", "also": ["chacun sa part"] },
+          { "fr": "ensemble", "en": "together", "also": ["tout ensemble"] }
+        ]
+      },
+      "accepted": ["[On voudrait|Nous voudrions|On aimerait|Nous aimerions|On va|Nous allons|On peut|Est-ce qu'on peut|Nous pouvons] [payer|régler] {how}", "On paie {how}"],
+      "wrong_meanings": ["We'd like to sit {how}.", "We've already paid."]
+    },
+    {
+      "id": "cafe.replies.03", "skill": "replies",
+      "fr": "Désolé, on n'a plus de {item}.",
+      "en": "Sorry, we've run out of {item}.",
+      "slots": { "item": [{ "fr": "croissants", "en": "croissants" }, { "fr": "jus d'orange", "en": "orange juice" }, { "fr": "tarte", "en": "tart" }, { "fr": "lait", "en": "milk" }] },
+      "wrong_meanings": ["Sorry, {item} will take ten minutes.", "Sorry, I forgot your {item}."],
+      "ask": { "en": "What have they run out of?", "slot": "item" }
+    },
+    {
+      "id": "cafe.ask_when.03", "skill": "ask_when",
+      "fr": "Vous servez {meal} jusqu'à quelle heure ?",
+      "en": "What time do you serve {meal} until?",
+      "slots": {
+        "meal": [
+          { "fr": "le petit-déjeuner", "en": "breakfast", "also": ["le petit déj", "des petits-déjeuners"] },
+          { "fr": "le déjeuner", "en": "lunch" },
+          { "fr": "à manger", "en": "food" }
+        ]
+      },
+      "accepted": ["Vous servez {meal} jusqu'à [quelle heure|quand]", "Jusqu'à quelle heure [servez-vous|vous servez|est-ce que vous servez] {meal}"],
+      "wrong_meanings": ["Is {meal} included?", "What do you have for {meal}?"]
+    },
+    {
+      "id": "cafe.fix.03", "skill": "fix",
+      "fr": "Il nous manque {thing}.",
+      "en": "We're missing {thing}.",
+      "slots": {
+        "thing": [
+          { "fr": "une cuillère", "en": "a spoon", "also": ["une cuiller"] },
+          { "fr": "un verre", "en": "a glass" },
+          { "fr": "une fourchette", "en": "a fork" }
+        ]
+      },
+      "accepted": ["Il [nous|me|] manque {thing}"],
+      "wrong_meanings": ["We dropped {thing}.", "We don't need {thing}."],
+      "mistakes": [{ "match": "nous manquons", "note": "French turns it round: il nous manque (there is … missing to us)." }]
+    },
+    {
+      "id": "cafe.ask_for.04", "skill": "ask_for",
+      "fr": "Un café {how}, s'il vous plaît.",
+      "en": "A coffee {how}, please.",
+      "slots": {
+        "how": [
+          { "fr": "à emporter", "en": "to take away" },
+          { "fr": "avec du lait", "en": "with milk", "also": ["au lait"] },
+          { "fr": "sans sucre", "en": "without sugar" }
+        ]
+      },
+      "accepted": ["<want> un café {how}"],
+      "wrong_meanings": ["A coffee and the bill, please.", "Another coffee, please."]
+    },
+    {
+      "id": "cafe.replies.04", "skill": "replies",
+      "fr": "Sur place ou à emporter ?",
+      "en": "For here or to take away?",
+      "wrong_meanings": ["Inside or on the terrace?", "Small or large?"],
+      "ask": { "en": "What do they want to know?", "options": ["Whether you're staying", "Whether you want sugar", "Whether you're paying by card"] }
+    },
+    {
+      "id": "cafe.ask_for.05", "skill": "ask_for",
+      "fr": "Je peux m'asseoir {where} ?",
+      "en": "Can I sit {where}?",
+      "slots": {
+        "where": [
+          { "fr": "ici", "en": "here", "also": ["là"] },
+          { "fr": "en terrasse", "en": "on the terrace", "also": ["sur la terrasse", "à la terrasse"] },
+          { "fr": "près de la fenêtre", "en": "by the window", "also": ["à côté de la fenêtre"] }
+        ]
+      },
+      "accepted": ["[Je peux|Est-ce que je peux|Puis-je|Je pourrais|Est-ce que je pourrais] [m'asseoir|me mettre|m'installer] {where}", "[On peut|Est-ce qu'on peut|Peut-on] [s'asseoir|se mettre|s'installer] {where}"],
+      "wrong_meanings": ["Can I order {where}?", "Can I smoke {where}?"],
+      "mistakes": [{ "match": "je peux asseoir", "note": "Asseoir needs me here: je peux m'asseoir." }]
+    },
+    {
+      "id": "cafe.replies.05", "skill": "replies",
+      "fr": "Je vous apporte {thing} tout de suite.",
+      "en": "I'll bring you {thing} right away.",
+      "slots": { "thing": [{ "fr": "la carte", "en": "the menu" }, { "fr": "l'addition", "en": "the bill" }, { "fr": "une carafe d'eau", "en": "a jug of water" }] },
+      "wrong_meanings": ["I'll take {thing} away now.", "You'll find {thing} on the counter."],
+      "ask": { "en": "What are they bringing you?", "slot": "thing" }
+    },
+    {
+      "id": "cafe.ask_for.06", "skill": "ask_for",
+      "fr": "Je vais prendre {food}.",
+      "en": "I'll have {food}.",
+      "slots": {
+        "food": [
+          { "fr": "un croque-monsieur", "en": "a croque-monsieur", "also": ["un croque"] },
+          { "fr": "une salade", "en": "a salad" },
+          { "fr": "une part de tarte aux pommes", "en": "a slice of apple tart", "also": ["une tarte aux pommes", "une tranche de tarte aux pommes"] }
+        ]
+      },
+      "accepted": ["<want> {food}"],
+      "wrong_meanings": ["I don't eat that.", "I'll share {food}."]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "cafe.dialogue.01",
+      "turns": [
+        {
+          "they_say": "Bonjour, vous avez choisi ?",
+          "they_say_en": "Hello, have you decided?",
+          "you_should": "Order a coffee with milk and a croissant.",
+          "accepted": [
+            "Je voudrais un café crème et un croissant, s'il vous plaît.",
+            "<want> [un café crème|un crème|un café au lait|un café avec du lait|un grand crème] [et|avec] un croissant",
+            "<want> un croissant et [un café crème|un crème|un café au lait|un café avec du lait|un grand crème]"
+          ]
+        },
+        {
+          "they_say": "Désolé, je n'ai plus de croissants.",
+          "they_say_en": "Sorry, I have no croissants left.",
+          "you_should": "Ask what else they have.",
+          "accepted": [
+            "Qu'est-ce que vous avez d'autre ?",
+            "[Qu'est-ce que vous avez|Vous avez quoi|Qu'avez-vous|Qu'est-ce qu'il y a|Il y a quoi] [d'autre|à la place]",
+            "[Vous avez|Avez-vous|Est-ce que vous avez] [autre chose|quelque chose d'autre]"
+          ],
+          "mistakes": [{ "match": "quoi autre", "note": "What else is quoi d'autre." }]
+        },
+        {
+          "they_say": "Il reste des pains au chocolat.",
+          "they_say_en": "There are some pains au chocolat left.",
+          "you_should": "Say you'll take one.",
+          "accepted": [
+            "Je vais en prendre un.",
+            "[D'accord|Alors|Très bien|Ok|Oui|Parfait|] [j'en prends un|je vais en prendre un|j'en voudrais un|j'en veux bien un|j'en prendrai un]",
+            "[Je voudrais|Je prends|Je vais prendre|Je vais en prendre|Alors|D'accord|Ok|Oui|] un pain au chocolat"
+          ],
+          "mistakes": [
+            { "match": "je prends un", "whole": true, "note": "Say j'en prends un. En stands for the pains au chocolat." },
+            { "match": "je vais prendre un", "whole": true, "note": "Say je vais en prendre un. En stands for the pains au chocolat." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cafe.dialogue.02",
+      "turns": [
+        {
+          "they_say": "Ça a été ?",
+          "they_say_en": "Was everything all right?",
+          "you_should": "Say yes, it was very good.",
+          "accepted": ["Oui, c'était très bon.", "[Oui|] [c'était|c'est] [très bon|très bien|délicieux|excellent|parfait|super|vraiment bon]", "[Oui|] [très bon|très bien|parfait|délicieux]"],
+          "mistakes": [{ "match": "je suis bon", "note": "That describes you. For the food, say c'était très bon." }]
+        },
+        {
+          "they_say": "Je vous apporte autre chose ?",
+          "they_say_en": "Can I bring you anything else?",
+          "you_should": "Say no, thank you, and ask for the bill.",
+          "accepted": [
+            "Non merci, l'addition, s'il vous plaît.",
+            "[Non|Non merci|Non c'est tout|Non merci c'est tout|C'est tout|Non ça va|Non ça va merci] [je voudrais|juste|seulement|on peut avoir|je peux avoir|je vais prendre|] l'addition"
+          ],
+          "mistakes": [{ "match": "la facture", "note": "In a café, the bill is l'addition. Une facture is an invoice." }]
+        },
+        {
+          "they_say": "Voilà. Vous payez ensemble ?",
+          "they_say_en": "Here you are. Are you paying together?",
+          "you_should": "Say no, separately.",
+          "accepted": ["Non, séparément.", "Non [merci|] [on paie|nous payons|on va payer|on voudrait payer|] [séparément|chacun sa part]"],
+          "mistakes": [{ "match": "séparé", "note": "The word you need is séparément." }]
+        }
+      ]
+    },
+    {
+      "id": "cafe.dialogue.03",
+      "turns": [
+        {
+          "they_say": "Et voilà, un café pour vous.",
+          "they_say_en": "Here you are, a coffee for you.",
+          "you_should": "Say sorry, you ordered a tea.",
+          "accepted": ["Pardon, j'ai commandé un thé.", "[Pardon|Désolé|Désolée|Je suis désolé|Je suis désolée|] [mais|] [j'ai commandé|j'avais commandé|j'ai demandé|j'avais demandé] un thé"],
+          "mistakes": [{ "match": "je commande", "note": "Je commande is happening now. For something already ordered, say j'ai commandé." }]
+        },
+        {
+          "they_say": "Oh, pardon. Avec du lait ?",
+          "they_say_en": "Oh, sorry. With milk?",
+          "you_should": "Say no, you're allergic to milk.",
+          "accepted": ["Non, je suis allergique au lait.", "[Non|Non merci|] [je suis allergique|j'ai une allergie] [au lait|aux produits laitiers]"],
+          "mistakes": [
+            { "match": "allergique à le", "note": "À + le becomes au: au lait." },
+            { "match": "allergique du", "note": "Say allergique à. À + le becomes au: au lait." }
+          ]
+        },
+        {
+          "they_say": "D'accord. Avec du citron, alors ?",
+          "they_say_en": "All right. With lemon, then?",
+          "you_should": "Say yes, that's perfect.",
+          "accepted": ["Oui, c'est parfait.", "[Oui|] [c'est|ce sera|ça sera|ce serait|ça serait|] parfait"],
+          "mistakes": [{ "match": "je suis parfait", "note": "That describes you. Say c'est parfait." }]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "shortcuts": {
+    "want": ["Je voudrais", "J'aimerais", "Je vais prendre", "Je prends", "Je prendrai", "Je veux bien", "Je peux avoir", "Est-ce que je peux avoir", "Puis-je avoir", "Je pourrais avoir", "Est-ce que je pourrais avoir", "Pourrais-je avoir", "On voudrait", "Nous voudrions", "On peut avoir", "Est-ce qu'on peut avoir", "On va prendre", "Nous allons prendre", ""],
+    "can_i": ["Je peux", "Est-ce que je peux", "Puis-je", "Je pourrais", "Est-ce que je pourrais", "Pourrais-je", "On peut", "Est-ce qu'on peut", "C'est possible de", "Est-ce que c'est possible de", "Est-il possible de"],
+    "want_to": ["Je voudrais", "J'aimerais", "Je souhaite", "Je souhaiterais", "Je peux", "Est-ce que je peux", "Puis-je", "Est-ce que je pourrais", "Je dois"],
+    "can_you": ["Vous pouvez", "Pouvez-vous", "Est-ce que vous pouvez", "Vous pourriez", "Pourriez-vous", "Est-ce que vous pourriez"],
+    "have_you": ["Vous avez", "Avez-vous", "Est-ce que vous avez", "Vous auriez", "Auriez-vous", "Est-ce que vous auriez"],
+    "where_is": ["Où est", "Où se trouve", "C'est où", "Savez-vous où est", "Vous savez où est", "Pouvez-vous me dire où est", "Je cherche"],
+    "where_are": ["Où sont", "Où se trouvent", "C'est où", "Savez-vous où sont", "Vous savez où sont", "Pouvez-vous me dire où sont", "Je cherche"],
+    "when": ["À quelle heure", "Quand"],
+    "lost": ["J'ai perdu", "Je viens de perdre"]
+  },
+  "mistakes": [
+    { "match": "s'il te plaît", "note": "Use s'il vous plaît with people you don't know." },
+    { "match": "stp", "note": "Use s'il vous plaît with people you don't know." },
+    { "match": "excuse-moi", "note": "Use excusez-moi with people you don't know." },
+    { "match": "tu as", "note": "Use vous with people you don't know: vous avez." },
+    { "match": "as-tu", "note": "Use vous with people you don't know: avez-vous." },
+    { "match": "tu peux", "note": "Use vous with people you don't know: vous pouvez." },
+    { "match": "peux-tu", "note": "Use vous with people you don't know: pouvez-vous." },
+    { "match": "je veux un", "note": "Je veux sounds abrupt here. Say je voudrais." },
+    { "match": "je veux une", "note": "Je veux sounds abrupt here. Say je voudrais." },
+    { "match": "où est les", "note": "Les is plural, so say où sont les." },
+    { "match": "combien est le", "note": "For prices, say combien coûte, or c'est combien." },
+    { "match": "combien est la", "note": "For prices, say combien coûte, or c'est combien." },
+    { "match": "combien est un", "note": "For prices, say combien coûte, or c'est combien." },
+    { "match": "combien est une", "note": "For prices, say combien coûte, or c'est combien." }
+  ]
+}
